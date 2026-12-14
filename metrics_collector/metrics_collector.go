@@ -8,6 +8,7 @@ import (
 	"main/state_providers/brightness_state"
 	"main/state_providers/cpu_stat"
 	"main/state_providers/cpu_temp"
+	"main/state_providers/github_state"
 	"main/state_providers/keyboard_layout"
 	"main/state_providers/network_connection_state"
 	"main/state_providers/network_stat"
@@ -51,6 +52,7 @@ func (c *DwmBarMetricsCollector) collectAllMetrics() {
 	c.updateVolumeState()
 	c.updateBrightnessState()
 	c.updateNotificationsState()
+	c.updateGithubState()
 	c.updateWeather()
 }
 
@@ -79,6 +81,7 @@ func (c *DwmBarMetricsCollector) collectEverySecondsMetrics() {
 		c.updateVolumeState,
 		c.updateBrightnessState,
 		c.updateNotificationsState,
+		c.updateGithubState,
 		c.updateWeather,
 	}
 
@@ -249,6 +252,19 @@ func (c *DwmBarMetricsCollector) updateBrightnessState() {
 	}
 
 	c.snapshot.BrightnessState = *brightnessState
+}
+
+func (c *DwmBarMetricsCollector) updateGithubState() {
+	if c.config.NoGithubState {
+		return
+	}
+
+	githubState, err := github_state.Get()
+	if c.checker.ErrorFound(err) {
+		return
+	}
+
+	c.snapshot.GithubState = *githubState
 }
 
 func (c *DwmBarMetricsCollector) updateNotificationsState() {

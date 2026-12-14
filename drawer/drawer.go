@@ -11,6 +11,7 @@ import (
 	"main/state_providers/battery_state"
 	"main/state_providers/brightness_state"
 	"main/state_providers/cpu_temp"
+	"main/state_providers/github_state"
 	"main/state_providers/keyboard_layout"
 	"main/state_providers/network_connection_state"
 	"main/state_providers/network_stat"
@@ -18,6 +19,7 @@ import (
 	"main/state_providers/volume_state"
 	"main/state_providers/weather_state"
 	"main/util"
+	"strings"
 	"time"
 )
 
@@ -62,6 +64,7 @@ func (d *Drawer) redraw() {
 	d.drawPowerState(d.s.BatteryState)
 	d.drawKeyboardLayout(d.s.KeyboardLayout)
 	d.drawNotificationsDisabled(d.s.NotificationsState)
+	d.drawGithub(d.s.GithubState)
 	d.drawWeather(d.s.WeatherState)
 	d.drawClock(d.s.NowDateTime)
 	d.print()
@@ -361,6 +364,32 @@ func (d *Drawer) drawNotificationsDisabled(state notifications_state.Stats) {
 		)
 		d.add(date)
 	}
+}
+
+func (d *Drawer) drawGithub(state github_state.Stats) {
+	if d.c.NoGithubState || state.Actionable() == 0 {
+		return
+	}
+
+	parts := []string{"GH"}
+	if state.ReviewRequested > 0 {
+		parts = append(parts, fmt.Sprintf("R%d", state.ReviewRequested))
+	}
+	if state.Mentions > 0 {
+		parts = append(parts, fmt.Sprintf("@%d", state.Mentions))
+	}
+	if state.Assigned > 0 {
+		parts = append(parts, fmt.Sprintf("A%d", state.Assigned))
+	}
+
+	result := fmt.Sprintf(
+		drawer_templates.Github,
+		d.t.Yellow,
+		d.t.Black,
+		d.t.Yellow,
+		strings.Join(parts, " "),
+	)
+	d.add(result)
 }
 
 func (d *Drawer) print() {

@@ -30,4 +30,5 @@ const (
 	KeyboardLayout            = "^c%s^" + LeftSep + "^b%s^^c%s^^b%s^ 󰌌 %s "
 	Clock                     = "^c%s^" + LeftSep + "^c%s^^b%s^ 󱑍 %s "
 	NotificationsDisabled     = "^c%s^" + LeftSep + "^c%s^^b%s^  󰂛 "
+	Github                    = "^c%s^" + LeftSep + "^c%s^^b%s^  %s "
 )

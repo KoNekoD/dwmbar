@@ -4,6 +4,7 @@ import (
 	"main/state_providers/battery_state"
 	"main/state_providers/brightness_state"
 	"main/state_providers/cpu_temp"
+	"main/state_providers/github_state"
 	"main/state_providers/keyboard_layout"
 	"main/state_providers/network_connection_state"
 	"main/state_providers/network_stat"
@@ -25,6 +26,7 @@ type DwmBarStatsSnapshot struct {
 	Cpu                int
 	NetworkStat        network_stat.Stats
 	NotificationsState notifications_state.Stats
+	GithubState        github_state.Stats
 	WeatherState       weather_state.Stats
 }
 

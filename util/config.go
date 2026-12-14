@@ -14,6 +14,7 @@ type Config struct {
 	NoPowerState                       bool
 	NoNotificationsState               bool
 	EnableNotificationsStateBgBlinking bool
+	NoGithubState                      bool
 	Lang                               string
 	NoWeatherState                     bool
 }
@@ -30,6 +31,7 @@ func NewConfig() *Config {
 	noPowerState := flag.Bool("noPowerState", false, "no power state")
 	noNotificationsState := flag.Bool("noNotificationsState", false, "no notifications state")
 	enableNotificationsStateBgBlinking := flag.Bool("enableNotificationsStateBgBlinking", false, "enable notifications state background blinking")
+	noGithubState := flag.Bool("noGithubState", false, "no github notifications state")
 	lang := flag.String("lang", "ru", "lang")
 	NoWeatherState := flag.Bool("noWeather", false, "no weather state")
 
@@ -47,6 +49,7 @@ func NewConfig() *Config {
 		NoPowerState:                       *noPowerState,
 		NoNotificationsState:               *noNotificationsState,
 		EnableNotificationsStateBgBlinking: *enableNotificationsStateBgBlinking,
+		NoGithubState:                      *noGithubState,
 		Lang:                               *lang,
 		NoWeatherState:                     *NoWeatherState,
 	}
